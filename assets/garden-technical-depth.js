@@ -196,7 +196,8 @@
   };
 
   const makeGeometry = () => {
-    if (document.querySelector("#geometry")) return true;
+    // The consolidated layout removes geometry after building the family comparison.
+    if (document.querySelector("#geometry") || document.querySelector("#family-engineering")) return true;
     const target = document.querySelector("#root-zone");
     if (!target) return false;
 
@@ -566,7 +567,7 @@
   };
 
   const makeMonitoringDeep = () => {
-    if (document.querySelector("#monitoring-engineering")) return true;
+    if (document.querySelector("#monitoring-engineering") || document.querySelector("#lysimeter[data-plantlogic-quality=\"v1\"]")) return true;
     const target = document.querySelector("#lysimeter");
     if (!target) return false;
 
@@ -596,7 +597,7 @@
   };
 
   const makeCropEngineering = () => {
-    if (document.querySelector("#crop-engineering")) return true;
+    if (document.querySelector("#crop-engineering") || document.querySelector("#lysimeter[data-plantlogic-quality=\"v1\"]")) return true;
     const target = document.querySelector("#monitoring-engineering") || document.querySelector("#strawberry") || document.querySelector("#lysimeter");
     if (!target) return false;
 
