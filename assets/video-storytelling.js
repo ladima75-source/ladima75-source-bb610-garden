@@ -48,7 +48,7 @@
     video.loop = true;
     video.playsInline = true;
     video.preload = "none";
-    video.poster = "/media/video/" + story.key + "-poster.webp?v=" + VERSION;
+    video.dataset.poster = "/media/video/" + story.key + "-poster.webp?v=" + VERSION;
     video.setAttribute("muted", "");
     video.setAttribute("loop", "");
     video.setAttribute("playsinline", "");
@@ -81,6 +81,7 @@
       event.preventDefault();
       event.stopPropagation();
       if (video.paused) {
+        activateVideo(video);
         const played = await tryPlay(video);
         if (!played) {
           video.controls = true;
@@ -112,6 +113,7 @@
   };
 
   const activateVideo = (video) => {
+    if (video.dataset.poster && !video.getAttribute("poster")) video.poster = video.dataset.poster;
     if (video.dataset.loaded === "1") return;
     video.dataset.loaded = "1";
     video.querySelectorAll("source[data-src]").forEach((source) => {
@@ -126,8 +128,11 @@
         entries.forEach(({target,isIntersecting}) => {
           const figure = target.closest(".plantlogic-video-story");
           if (!figure) return;
-          figure.dataset.visible = isIntersecting ? "1" : "0";
-          if (isIntersecting) {
+          // Videos may be moved by the home-page layout scripts. Check their current geometry.
+          const rect = target.getBoundingClientRect();
+          const near = isIntersecting && rect.width > 0 && rect.height > 0 && rect.bottom > -220 && rect.top < innerHeight + 220;
+          figure.dataset.visible = near ? "1" : "0";
+          if (near) {
             activateVideo(target);
             tryPlay(target);
           } else {
@@ -140,7 +145,8 @@
   const observe = (figure) => {
     const video = figure.querySelector("video");
     if (observer) {
-      observer.observe(video);
+      // Wait until the initial layout scripts have moved the video into its final section.
+      requestAnimationFrame(() => requestAnimationFrame(() => observer.observe(video)));
     } else {
       figure.dataset.visible = "1";
       activateVideo(video);
