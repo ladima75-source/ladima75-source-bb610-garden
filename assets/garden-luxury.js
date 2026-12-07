@@ -370,7 +370,7 @@
       <div class="wrap plantlogic-quality-grid">
         <div class="plantlogic-quality-media">
           <video class="plantlogic-quality-video plantlogic-quality-video-vertical" muted loop playsinline preload="none"
-            poster="/media/video/plantlogic_4_vertical_web-poster.webp?v=20261007-quality-video-v1"
+            data-poster="/media/video/plantlogic_4_vertical_web-poster.webp?v=20261007-quality-video-v1"
             aria-label="PlantLogic: випробування міцності горщика у чотирьох відеокадрах">
             <source data-src="/media/video/plantlogic_4_vertical_web.mp4?v=20261007-quality-video-v1" type="video/mp4">
           </video>
@@ -408,6 +408,7 @@
     const qualityVideo = section.querySelector(".plantlogic-quality-video");
     if (qualityVideo) {
       const activateQualityVideo = () => {
+        if (qualityVideo.dataset.poster && !qualityVideo.getAttribute("poster")) qualityVideo.poster = qualityVideo.dataset.poster;
         if (qualityVideo.dataset.loaded) return;
         qualityVideo.dataset.loaded = "1";
         qualityVideo.querySelectorAll("source[data-src]").forEach((source) => {
@@ -425,10 +426,12 @@
       if ("IntersectionObserver" in window) {
         const qualityObserver = new IntersectionObserver((entries, observer) => {
           if (!entries.some((entry) => entry.isIntersecting)) return;
+          const rect = qualityVideo.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0 || rect.bottom <= 0 || rect.top >= innerHeight) return;
           activateQualityVideo();
           observer.disconnect();
         }, { rootMargin: "0px", threshold: 0 });
-        qualityObserver.observe(qualityVideo);
+        requestAnimationFrame(() => requestAnimationFrame(() => qualityObserver.observe(qualityVideo)));
       } else {
         activateQualityVideo();
       }
