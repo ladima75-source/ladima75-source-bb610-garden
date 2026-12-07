@@ -168,7 +168,8 @@
   };
 
   const makeRootEvidence = () => {
-    if (document.querySelector("#root-evidence")) return true;
+    // Do not recreate evidence already incorporated in the consolidated root-zone block.
+    if (document.querySelector("#root-evidence") || document.querySelector("#root-zone[data-proof-rebuilt=\"1\"]")) return true;
     const target = document.querySelector("#root-zone");
     if (!target) return false;
 
@@ -233,7 +234,7 @@
 
   const makeTechnicalProofs = () => {
     const rootZone = document.querySelector("#root-zone");
-    if (rootZone && !document.querySelector("#proof-root-zone")) {
+    if (rootZone && rootZone.dataset.proofRebuilt !== "1" && !document.querySelector("#proof-root-zone")) {
       const band = document.createElement("div");
       band.className = "wrap proof-band proof-root-band";
       band.id = "proof-root-zone";
