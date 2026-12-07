@@ -5,38 +5,22 @@
     // A single-line mobile filter control keeps the product list visible.
     const panelRoot=document.querySelector('.catalog-controls');
     const panelInner=panelRoot?.querySelector('.catalog-controls-inner');
-    let mobileToggle=null;
-    let mobileCaption=null;
-    if (panelInner && !panelInner.querySelector('.catalog-mobile-toggle')) {
-      const panel=document.createElement('div');
-      panel.id='catalog-filter-panel';
-      panel.className='catalog-filter-panel';
-      ['.catalog-type-group','.catalog-culture-group','.catalog-search'].forEach(selector=>{
-        const group=panelInner.querySelector(selector);
-        if(group)panel.append(group);
-      });
-      const toggle=document.createElement('button');
-      toggle.type='button';
-      toggle.className='catalog-mobile-toggle';
-      toggle.setAttribute('aria-controls',panel.id);
-      toggle.setAttribute('aria-expanded','false');
-      toggle.innerHTML='<span class="catalog-mobile-filter-icon" aria-hidden="true">☷</span><span class="catalog-mobile-filter-title">Фільтри</span><span class="catalog-mobile-filter-current">Усі культури</span><span class="catalog-mobile-filter-arrow" aria-hidden="true">⌄</span>';
-      panelInner.prepend(toggle);
-      toggle.after(panel);
-      mobileToggle=toggle;
-      mobileCaption=toggle.querySelector('.catalog-mobile-filter-current');
+    const mobileToggle=panelInner?.querySelector('.catalog-mobile-toggle');
+    const mobileCaption=mobileToggle?.querySelector('.catalog-mobile-filter-current');
+    const panel=panelInner?.querySelector('.catalog-filter-panel');
+    if (panelRoot && mobileToggle && panel) {
       const closePanel=()=>{
         panelRoot.classList.remove('is-expanded');
-        toggle.setAttribute('aria-expanded','false');
+        mobileToggle.setAttribute('aria-expanded','false');
       };
-      toggle.addEventListener('click',()=>{
+      mobileToggle.addEventListener('click',()=>{
         const open=!panelRoot.classList.contains('is-expanded');
         panelRoot.classList.toggle('is-expanded',open);
-        toggle.setAttribute('aria-expanded',String(open));
+        mobileToggle.setAttribute('aria-expanded',String(open));
       });
       panelRoot.addEventListener('keydown',event=>{
         if(event.key==='Escape' && panelRoot.classList.contains('is-expanded')){
-          closePanel();toggle.focus();
+          closePanel();mobileToggle.focus();
         }
       });
       panel.querySelectorAll('[data-culture],.solution-nav a').forEach(el=>el.addEventListener('click',()=>{
@@ -45,17 +29,6 @@
     }
     const buttons=[...controls.querySelectorAll('[data-culture]')];
     const sections=[...document.querySelectorAll('.catalog-category')];
-    document.querySelectorAll('.catalog-category .catalog-card').forEach(card=>{
-      const img=card.querySelector(':scope > img');
-      if(!img || img.parentElement.classList.contains('catalog-card-media')) return;
-      const media=document.createElement('div');
-      media.className='catalog-card-media';
-      img.before(media);
-      media.append(img);
-      const compact=/\/(3-liter-square-pot|4-7-liter-square-pot-for-cold-storage|5-liter-square-short-pot|5-liter-drainage-collection-pot|7-liter-square-pot|7-liter-square-pot-for-cold-storage|7-liter-drainage-collection-pot|8-liter-square-pot|10-liter-square-pot|10-liter-drainage-collection-pot|15-liter-square-pot)\//.test(card.getAttribute('href')||'');
-      if(compact) media.classList.add('catalog-card-media-zoom');
-    });
-
     const normalizeImageBackground=(img)=>{
       const run=()=>{
         if(!img.naturalWidth||!img.naturalHeight||img.dataset.bgChecked==='1') return;
