@@ -225,7 +225,7 @@
     rail.className = "lux-visual-rail";
     rail.id = "lux-visual-rail";
     rail.innerHTML =
-      '<div class="wrap lux-visual-rail-inner">' +
+      '<div class="wrap lux-visual-rail-inner" tabindex="0" role="region" aria-label="Коренева зона, полив, дренаж і контроль">' +
         '<span>Коренева зона</span><i></i><span>Полив</span><i></i><span>Дренаж</span><i></i><span>Контроль</span>' +
       '</div>';
     target.before(rail);

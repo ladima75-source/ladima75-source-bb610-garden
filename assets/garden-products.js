@@ -96,7 +96,7 @@
       article.id = cardId(p);
       article.dataset.productNo = p.no;
       article.innerHTML =
-        '<a class="garden-product-open" href="' + p.href + '" aria-label="Детальніше про ' + p.name + '">' +
+        '<a class="garden-product-open" href="' + p.href + '">' +
           '<div class="garden-product-media">' +
             '<img src="' + p.image + '" alt="' + p.name + ' PlantLogic" loading="lazy">' +
             '<span class="garden-product-family">' + p.family + '</span>' +
