@@ -266,8 +266,8 @@
           </p>
         </div>
 
-        <div class="family-selector" role="list" aria-label="Порівняння конструктивних рішень PlantLogic">
-          <article class="family-card" role="listitem">
+        <div class="family-selector" role="group" aria-label="Порівняння конструктивних рішень PlantLogic">
+          <article class="family-card">
             <div class="family-card-media">
               <img src="/media/round.webp" alt="Круглий горщик PlantLogic" loading="lazy">
             </div>
@@ -283,7 +283,7 @@
             </div>
           </article>
 
-          <article class="family-card" role="listitem">
+          <article class="family-card">
             <div class="family-card-media">
               <img src="/media/family-square-20l.webp" alt="Квадратний горщик PlantLogic" loading="lazy">
             </div>
@@ -299,7 +299,7 @@
             </div>
           </article>
 
-          <article class="family-card family-card-accent" role="listitem">
+          <article class="family-card family-card-accent">
             <div class="family-card-media">
               <img src="/media/family-u-groove-40l.webp" alt="Горщик PlantLogic з U-пазами" loading="lazy">
             </div>
@@ -315,7 +315,7 @@
             </div>
           </article>
 
-          <article class="family-card family-card-dark" role="listitem">
+          <article class="family-card family-card-dark">
             <div class="family-card-media">
               <img src="/media/zephyr.webp" alt="Горщик PlantLogic Zephyr V2" loading="lazy">
             </div>
@@ -331,7 +331,7 @@
             </div>
           </article>
 
-          <article class="family-card" role="listitem">
+          <article class="family-card">
             <div class="family-card-media">
               <img src="/media/featured.webp" alt="Горщик PlantLogic зі збором дренажу" loading="lazy">
             </div>
