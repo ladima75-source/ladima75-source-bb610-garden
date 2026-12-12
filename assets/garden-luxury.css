@@ -163,7 +163,7 @@ body{background:var(--lux-paper)}
 .root-zone .proof-band{border-top-color:rgba(255,255,255,.16)}
 .root-zone .proof-label{color:#d7ff79}
 .proof-band-copy h3,.proof-feature-copy h3{margin:14px 0 15px;font-size:clamp(1.7rem,2.45vw,2.65rem);line-height:1.08;letter-spacing:-.04em}
-.proof-band-copy p,.proof-feature-copy p{margin:0;color:#66766d;font-size:13px;line-height:1.7}
+.proof-band-copy p,.proof-feature-copy p{margin:0;color:#56675e;font-size:13px;line-height:1.7}
 .root-zone .proof-band-copy p{color:#b8c6ba}
 .proof-band-media{min-width:0}
 .proof-band-media-double{display:grid;grid-template-columns:1.18fr .82fr;gap:14px}
@@ -778,7 +778,7 @@ a:hover>.lux-arrow-chip::before,button:hover>.lux-arrow-chip::before{width:29px;
 }
 #proof-lysimeter .accessory-proof-link,
 #proof-steel-lysimeter .accessory-proof-link{
-  color:#587a21!important;
+  color:#47661c!important;
   font-weight:700!important;
   font-size:14px!important;
   text-decoration-thickness:1px;
@@ -975,11 +975,11 @@ a:hover>.lux-arrow-chip::before,button:hover>.lux-arrow-chip::before{width:29px;
 #strawberry .higrow-facts article{min-width:0;padding:24px 24px 25px 0}
 #strawberry .higrow-facts article+article{padding-left:24px;border-left:1px solid rgba(16,38,29,.14)}
 #strawberry .higrow-facts strong{display:block;color:#10261d;font-size:14px;line-height:1.25;font-weight:750}
-#strawberry .higrow-facts p{margin:8px 0 0;color:#66736b;font-size:12px;line-height:1.55}
+#strawberry .higrow-facts p{margin:8px 0 0;color:#56675e;font-size:12px;line-height:1.55}
 #strawberry .proof-higrow{grid-column:1/-1;width:100%;margin-top:22px;min-height:0;padding:22px 26px 18px;border:1px solid rgba(16,38,29,.1);border-radius:10px!important;background:rgba(255,255,255,.32)!important}
 #strawberry .proof-higrow img{width:100%;max-height:none!important;border-radius:6px!important}
 #strawberry .proof-higrow figcaption{position:static!important;display:flex!important;gap:10px!important;align-items:center!important;width:max-content;margin:14px 0 0;padding:0!important;background:transparent!important;color:#10261d!important;border-radius:0!important;font-size:10px!important;letter-spacing:.06em!important}
-#strawberry .proof-higrow figcaption span{color:#5f7f25!important}
+#strawberry .proof-higrow figcaption span{color:#47661c!important}
 #strawberry .proof-higrow figcaption strong{color:#10261d!important;font-weight:750!important}
 @media(max-width:1100px){
   #strawberry .higrow-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1380,7 +1380,7 @@ a:hover>.lux-arrow-chip::before,button:hover>.lux-arrow-chip::before{width:29px;
   margin-top:24px;
   padding-bottom:5px;
   border-bottom:1px solid #9bbf75;
-  color:#587a21;
+  color:#47661c;
   font-size:14px;
   font-weight:700;
   line-height:1.45;
@@ -1497,7 +1497,7 @@ a:hover>.lux-arrow-chip::before,button:hover>.lux-arrow-chip::before{width:29px;
   font-size:12px!important;
   line-height:1.5!important;
   letter-spacing:.025em!important;
-  color:#667b6d!important;
+  color:#526758!important;
   font-weight:600!important;
 }
 #system-interfaces .garden-base-content h4,
@@ -1530,7 +1530,7 @@ a:hover>.lux-arrow-chip::before,button:hover>.lux-arrow-chip::before{width:29px;
   border-bottom:1px solid #8baa6c!important;
   background:none!important;
   box-shadow:none!important;
-  color:#587a21!important;
+  color:#47661c!important;
   font-family:var(--garden-typeface,"Garden Manrope",sans-serif)!important;
   font-size:14px!important;
   font-weight:700!important;
