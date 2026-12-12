@@ -1,0 +1,71 @@
+name: Garden accessibility regression
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'assets/garden-*.js'
+      - 'assets/garden-*.css'
+      - '.github/workflows/garden-accessibility.yml'
+  push:
+    branches: [fix/garden-accessibility-20261212]
+    paths:
+      - '.github/workflows/garden-accessibility.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax checks
+        run: |
+          node --check assets/garden-technical-depth.js
+          node --check assets/garden-products.js
+          node --check assets/garden-luxury.js
+      - name: Test accessible home page on mobile and desktop
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/garden-qa
+          npm install --prefix /tmp/garden-qa --no-audit --no-fund playwright axe-core lighthouse@13.5.0
+          /tmp/garden-qa/node_modules/.bin/playwright install --with-deps chromium
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/garden-http.log 2>&1 &
+          cat >/tmp/garden-qa/check.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const axe=require('axe-core');
+          (async()=>{
+            const b=await chromium.launch({headless:true});
+            try {
+              for(const width of [390,1440]){
+                const p=await b.newPage({viewport:{width,height:900}});
+                const errors=[];
+                p.on('pageerror',e=>errors.push(e.message));
+                await p.route(/google-analytics|googletagmanager|doubleclick/,r=>r.abort());
+                await p.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
+                await p.waitForSelector('.garden-product-card');
+                await p.waitForSelector('.family-card');
+                await p.evaluate(axe.source);
+                const result=await p.evaluate(()=>axe.run());
+                const layout=await p.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,cards:document.querySelectorAll('.garden-product-card').length,families:document.querySelectorAll('.family-card').length,h1:document.querySelector('h1')?.innerText}));
+                console.log(JSON.stringify({width,violations:result.violations.map(v=>({id:v.id,count:v.nodes.length,targets:v.nodes.map(n=>n.target)})),errors,layout}));
+                if(result.violations.length||errors.length||layout.width>layout.viewport||layout.cards!==6||layout.families!==5)throw Error('Garden accessibility regression');
+                await p.close();
+              }
+            }finally{await b.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node /tmp/garden-qa/check.cjs
+      - name: Lighthouse accessibility and agentic audit
+        run: |
+          set -euo pipefail
+          export CHROME_PATH="$(which google-chrome)"
+          python -m http.server 8766 --bind 127.0.0.1 >/tmp/garden-lighthouse-http.log 2>&1 &
+          /tmp/garden-qa/node_modules/.bin/lighthouse http://127.0.0.1:8766/ --chrome-flags="--headless --no-sandbox" --only-categories=accessibility,agentic-browsing --output=json --output-path=/tmp/garden-lighthouse.json --quiet
+          node - <<'JS'
+          const r=require('/tmp/garden-lighthouse.json');
+          console.log(JSON.stringify(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score]))));
+          for(const [k,v] of Object.entries(r.audits))if(k.includes('agent-accessibility')||v.score===0)console.log(JSON.stringify({id:k,score:v.score,title:v.title,details:v.details}));
+          if(r.audits['agent-accessibility-tree']?.score!==1)throw Error('Agent accessibility tree not passing');
+          JS
