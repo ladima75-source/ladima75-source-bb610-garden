@@ -545,9 +545,13 @@
       const dialog = document.createElement("dialog");
       dialog.className = "proof-diagram-dialog";
       dialog.setAttribute("aria-label", "Схема Zephyr V2 у повному розмірі");
-      dialog.innerHTML = '<button class="proof-diagram-close" type="button" aria-label="Закрити схему">×</button><img src="/media/diagrams-uk/zephyr-v2-airflow-wide-uk.webp" alt="Українська технічна схема Zephyr V2">';
+      dialog.innerHTML = '<button class="proof-diagram-close" type="button" aria-label="Закрити схему">×</button><img decoding="async" alt="Українська технічна схема Zephyr V2">';
       technical.append(dialog);
-      proof.querySelector(".proof-diagram-open").addEventListener("click", () => dialog.showModal());
+      proof.querySelector(".proof-diagram-open").addEventListener("click", () => {
+        const image = dialog.querySelector("img");
+        if (!image.hasAttribute("src")) image.src = proof.querySelector(".proof-diagram-open img").src;
+        dialog.showModal();
+      });
       dialog.querySelector(".proof-diagram-close").addEventListener("click", () => dialog.close());
       dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
     }
