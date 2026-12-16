@@ -639,11 +639,8 @@ main p,
   }
 }
 
-/* Mobile crop cards: readable text over even the brightest greenhouse photos. */
+/* Mobile crop cards: improve text contrast without changing photographs or overlays. */
 @media(max-width:760px){
-  #field-stories .lux-field-card .lux-field-shade{
-    background:linear-gradient(180deg,rgba(3,14,9,.48) 0%,rgba(3,14,9,.72) 35%,rgba(3,14,9,.87) 75%,rgba(3,14,9,.96) 100%)!important;
-  }
   #field-stories .lux-field-card .lux-field-copy h3,
   #field-stories .lux-field-card .lux-field-copy strong,
   #field-stories .lux-field-card .lux-field-copy p{
