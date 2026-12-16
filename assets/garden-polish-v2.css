@@ -638,3 +638,16 @@ main p,
     font-size:13px!important;
   }
 }
+
+/* Mobile crop cards: readable text over even the brightest greenhouse photos. */
+@media(max-width:760px){
+  #field-stories .lux-field-card .lux-field-shade{
+    background:linear-gradient(180deg,rgba(3,14,9,.48) 0%,rgba(3,14,9,.72) 35%,rgba(3,14,9,.87) 75%,rgba(3,14,9,.96) 100%)!important;
+  }
+  #field-stories .lux-field-card .lux-field-copy h3,
+  #field-stories .lux-field-card .lux-field-copy strong,
+  #field-stories .lux-field-card .lux-field-copy p{
+    color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.65);
+  }
+  #field-stories .lux-field-card .blueberry-entry{color:#d7ff79!important;text-shadow:0 1px 3px rgba(0,0,0,.65)}
+}
